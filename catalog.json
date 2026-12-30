@@ -1,0 +1,177 @@
+{
+  "title": "Analytica Labz Portfolio",
+  "subtitle": "Websites designed and built for local businesses.",
+  "contact": null,
+  "sites": [
+    {
+      "name": "El Pilón Criollo",
+      "style": "Counter Classic · V1",
+      "industry": "Restaurant",
+      "description": "Puerto Rican steam-table menu with order-ahead for pickup.",
+      "url": null,
+      "image": "pv-el-pilon-criollo-v1-counter-classic.jpg",
+      "status": "specimen",
+      "share_state": "needs_copy"
+    },
+    {
+      "name": "El Pilón Criollo",
+      "style": "Chef's Counter Minimal · V3",
+      "industry": "Restaurant",
+      "description": "The same restaurant in a minimal layout — menu and order-ahead, nothing in the way.",
+      "url": null,
+      "image": "pv-el-pilon-criollo-v3-chef-s-counter-minimal.jpg",
+      "status": "specimen",
+      "share_state": "needs_copy"
+    },
+    {
+      "name": "El Pilón Criollo",
+      "style": "Noche Criolla · V5",
+      "industry": "Restaurant",
+      "description": "The same restaurant in a night-service layout — menu and order-ahead for the evening crowd.",
+      "url": null,
+      "image": "pv-el-pilon-criollo-v5-noche-criolla.jpg",
+      "status": "specimen",
+      "share_state": "needs_copy"
+    },
+    {
+      "name": "SEA Restaurant",
+      "style": null,
+      "industry": "Restaurant",
+      "description": "Vietnamese pho menu with online ordering — two locations on one site.",
+      "url": null,
+      "image": "pv-sea-restaurant.jpg",
+      "status": "specimen",
+      "share_state": "needs_copy"
+    },
+    {
+      "name": "Salena's Mexican Restaurant",
+      "style": null,
+      "industry": "Restaurant",
+      "description": "Full menu, photo gallery, hours and directions.",
+      "url": null,
+      "image": "pv-salena-s-mexican-restaurant.jpg",
+      "status": "specimen",
+      "share_state": "needs_copy"
+    },
+    {
+      "name": "La Casa Restaurant",
+      "style": null,
+      "industry": "Restaurant",
+      "description": "Mexican and Latin menu with parties and catering requests.",
+      "url": null,
+      "image": "pv-la-casa-restaurant.jpg",
+      "status": "specimen",
+      "share_state": "needs_copy"
+    },
+    {
+      "name": "Fiorella",
+      "style": null,
+      "industry": "Restaurant",
+      "description": "Italian restaurant site with online reservations and gift card requests.",
+      "url": null,
+      "image": "pv-fiorella.jpg",
+      "status": "specimen",
+      "share_state": "needs_copy"
+    },
+    {
+      "name": "Humble Eatz",
+      "style": null,
+      "industry": "Restaurant",
+      "description": "Soul food restaurant site with order-ahead pickup.",
+      "url": null,
+      "image": "pv-humble-eatz.jpg",
+      "status": "specimen",
+      "share_state": "needs_copy"
+    },
+    {
+      "name": "The Mafia Hub",
+      "style": null,
+      "industry": "Bar & Grill",
+      "description": "Menu with online ordering, weekly events, and reservations.",
+      "url": null,
+      "image": "pv-the-mafia-hub-website-specimen.jpg",
+      "status": "specimen",
+      "share_state": "needs_copy"
+    },
+    {
+      "name": "Apogee Wine Bar",
+      "style": null,
+      "industry": "Wine Bar",
+      "description": "Wine list by the glass, events, hours and directions.",
+      "url": null,
+      "image": "pv-apogee-wine-bar.jpg",
+      "status": "specimen",
+      "share_state": "needs_copy"
+    },
+    {
+      "name": "Dragonfly Tavern",
+      "style": null,
+      "industry": "Tavern",
+      "description": "Food and drinks menus with events in a lodge-style layout.",
+      "url": null,
+      "image": "pv-dragonfly-tavern.jpg",
+      "status": "specimen",
+      "share_state": "needs_copy"
+    },
+    {
+      "name": "Rocky's on Jay Street",
+      "style": null,
+      "industry": "Restaurant & Bar",
+      "description": "Italian menu and the house story — serving since 1949 — with hours and directions.",
+      "url": null,
+      "image": "pv-rocky-s-on-jay-street.jpg",
+      "status": "specimen",
+      "share_state": "needs_copy"
+    },
+    {
+      "name": "A1 Barber Shop",
+      "style": null,
+      "industry": "Barbershop",
+      "description": "Cuts, shaves, and skin services with online booking — pick a service and a time.",
+      "url": null,
+      "image": "pv-a1-barber-shop.jpg",
+      "status": "specimen",
+      "share_state": "needs_copy"
+    },
+    {
+      "name": "Avy Beauty Enhancements",
+      "style": null,
+      "industry": "Salon",
+      "description": "Hair-loss solutions, wigs, and extensions with consultation booking.",
+      "url": null,
+      "image": "pv-avy-beauty-enhancements-salon.jpg",
+      "status": "specimen",
+      "share_state": "needs_copy"
+    },
+    {
+      "name": "Gallery Salon",
+      "style": null,
+      "industry": "Salon",
+      "description": "Salon site with service cards and online booking.",
+      "url": null,
+      "image": "pv-gallery-salon.jpg",
+      "status": "specimen",
+      "share_state": "needs_copy"
+    },
+    {
+      "name": "Maple Street Goods",
+      "style": "Demo Store",
+      "industry": "Store",
+      "description": "Demo store — browse the catalog, open a product, add to cart, and place an order for pickup.",
+      "url": null,
+      "image": "pv-online-store-template.jpg",
+      "status": "specimen",
+      "share_state": "needs_copy"
+    },
+    {
+      "name": "City Boy Ink",
+      "style": null,
+      "industry": "Tattoo & Piercing",
+      "description": "Tattoo and piercing studio — traditional, custom, cosmetic and medical tattooing, with free consultations.",
+      "url": "https://cityboyin-k8u3zimkefbbubcqet8tma.streamlit.app/",
+      "image": "pv-city-boy-ink.jpg",
+      "status": "showing_copy",
+      "share_state": "ready"
+    }
+  ]
+}
