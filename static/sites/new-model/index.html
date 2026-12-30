@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>PURPO$3 Grooming Lounge — Rochester, NY</title>
+<meta name="description" content="PURPO$3 Grooming Lounge at 6 Atlas Street, downtown Rochester, NY. Fades, tapers, beards and hot towel service. Rated 5.0 stars on Booksy. Book your chair on Booksy." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500;1,6..72,600&display=swap">
+<style>
+  :root{
+    --bg:#FBFBF8;
+    --bg-soft:#F0EFE7;
+    --panel:#FFFFFF;
+    --ink:#131711;
+    --ink-soft:#3E443C;
+    --muted:#6E746A;
+    --line:#DDDCD0;
+    --line-strong:#131711;
+    --green:#0E3B2C;
+    --green-deep:#082A1F;
+    --green-ink:#0E3B2C;
+    --brass:#A97E2F;
+    --brass-soft:#E9D9AE;
+    --on-green:#F4F1E4;
+    --on-green-muted:#B9C6BC;
+    --receipt:#FFFDF4;
+    --shadow:0 18px 44px rgba(19,23,17,.12);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0C100D;
+      --bg-soft:#131813;
+      --panel:#161B16;
+      --ink:#F1F0E6;
+      --ink-soft:#C9CDC2;
+      --muted:#9AA294;
+      --line:#2C332C;
+      --line-strong:#F1F0E6;
+      --green:#0E3B2C;
+      --green-deep:#071F17;
+      --green-ink:#7FCBA6;
+      --brass:#D3A94F;
+      --brass-soft:#3A2F16;
+      --receipt:#171A13;
+      --shadow:0 18px 44px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:clip}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:'Archivo',system-ui,-apple-system,sans-serif;
+    font-size:17px;line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  img{max-width:100%;display:block}
+  a{color:var(--green-ink)}
+  section{scroll-margin-top:110px}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+  .serif-i{font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:500}
+
+  /* ---------- top strip ---------- */
+  .topstrip{background:var(--green);color:var(--on-green)}
+  .topstrip-in{max-width:1240px;margin:0 auto;padding:0 28px;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between;min-height:40px;font-size:13.5px;letter-spacing:.04em}
+  .topstrip a{color:var(--on-green);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;font-weight:600}
+  .topstrip .ts-group{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+  .topstrip .stars{color:var(--brass-soft);letter-spacing:.12em}
+
+  /* ---------- header ---------- */
+  header.site{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .hdr-in{max-width:1240px;margin:0 auto;padding:10px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+  .wordmark{text-decoration:none;color:var(--ink);line-height:1;display:flex;flex-direction:column;gap:3px;min-height:48px;justify-content:center}
+  .wordmark .wm-name{font-weight:900;font-size:27px;letter-spacing:.01em}
+  .wordmark .wm-name em{font-style:normal;color:var(--green-ink)}
+  .wordmark .wm-sub{font-size:11px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+  nav.main{display:flex;gap:4px;align-items:center}
+  nav.main a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 13px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px}
+  nav.main a:hover{background:var(--bg-soft)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;text-align:center}
+  .btn-green{background:var(--green);color:var(--on-green)}
+  .btn-green:hover{background:var(--green-deep);color:var(--on-green)}
+  .btn-outline{border-color:var(--line-strong);color:var(--ink);background:transparent}
+  .btn-outline:hover{background:var(--bg-soft)}
+  .btn-brass{background:var(--brass);color:#141005}
+  .btn-brass:hover{filter:brightness(1.07);color:#141005}
+  .hdr-book{min-height:48px;padding:0 22px}
+  .menu-btn{display:none;width:48px;height:48px;border:1px solid var(--line-strong);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer;align-items:center;justify-content:center;padding:0;flex:none}
+  nav.mobile{display:none;flex-direction:column;border-top:1px solid var(--line);padding:8px 16px 14px}
+  nav.mobile.open{display:flex}
+  nav.mobile a{min-height:52px;display:flex;align-items:center;color:var(--ink);text-decoration:none;font-weight:700;font-size:18px;border-bottom:1px solid var(--line)}
+  nav.mobile a:last-child{border-bottom:none}
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 64px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
+  .hero-eyebrow{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--green-ink)}
+  .hero-eyebrow::before{content:"";width:38px;height:2px;background:var(--brass)}
+  .hero h1{margin:18px 0 0;font-weight:900;font-size:clamp(44px,6.2vw,84px);line-height:.98;letter-spacing:-.015em;text-transform:uppercase}
+  .hero h1 .accent{color:var(--green-ink)}
+  .hero .lede{margin:22px 0 0;font-size:clamp(19px,2vw,22px);line-height:1.55;color:var(--ink-soft);max-width:34em}
+  .hero .lede .serif-i{color:var(--ink);font-size:1.12em}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:0;margin-top:38px;border-top:1px solid var(--line)}
+  .hstat{padding:16px 26px 4px 0;margin-right:26px}
+  .hstat + .hstat{border-left:1px solid var(--line);padding-left:26px;margin-right:26px}
+  .hstat .n{font-weight:900;font-size:26px;line-height:1}
+  .hstat .l{font-size:13px;color:var(--muted);margin-top:5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .hero-media{position:relative}
+  .hero-photo-main{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/4.6;background:var(--bg-soft)}
+  .hero-photo-main img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+  .hero-photo-card{position:absolute;left:-38px;bottom:118px;width:44%;border-radius:14px;overflow:hidden;border:5px solid var(--bg);box-shadow:var(--shadow);aspect-ratio:1/1.15;background:var(--bg-soft)}
+  .hero-photo-card img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+  .logo-card{margin-top:16px;background:#050505;border-radius:var(--radius);padding:20px 22px 14px;box-shadow:var(--shadow)}
+  .logo-card img{width:100%;height:auto}
+  .logo-card .lc-line{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#CFC9B4;font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;padding:10px 2px 6px}
+
+  /* ---------- brand strip ---------- */
+  .brandstrip{border-bottom:1px solid var(--line);background:var(--bg-soft)}
+  .brandstrip-in{display:flex;flex-wrap:wrap;gap:10px 34px;align-items:center;justify-content:space-between;padding:18px 0}
+  .brandstrip .bs-item{font-weight:800;letter-spacing:.22em;font-size:14px;text-transform:uppercase}
+  .brandstrip .bs-item span{color:var(--brass)}
+  .brandstrip .serif-i{font-size:20px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--ink-soft)}
+
+  /* ---------- section scaffolding ---------- */
+  .sec{padding:78px 0}
+  .sec-soft{background:var(--bg-soft)}
+  .sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:38px}
+  .sec-kicker{font-size:13px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--green-ink);display:flex;align-items:center;gap:12px}
+  .sec-kicker::before{content:"";width:30px;height:2px;background:var(--brass)}
+  .sec-title{margin:12px 0 0;font-weight:900;font-size:clamp(34px,4.4vw,56px);line-height:1.02;letter-spacing:-.01em;text-transform:uppercase}
+  .sec-title .accent{color:var(--green-ink)}
+  .sec-note{max-width:36em;color:var(--ink-soft);font-size:17px}
+  .sec-note p{margin:0}
+
+  /* ---------- price list ---------- */
+  .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 64px}
+  .menu-item{display:flex;align-items:baseline;gap:12px;padding:17px 2px;border-bottom:1px solid var(--line)}
+  .menu-item .mi-main{min-width:0}
+  .menu-item .mi-name{font-weight:800;font-size:19px;line-height:1.25}
+  .menu-item .mi-dur{font-size:14px;color:var(--muted);margin-top:2px}
+  .menu-item .mi-dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px);min-width:18px}
+  .menu-item .mi-price{font-weight:900;font-size:21px;color:var(--green-ink);white-space:nowrap}
+  .menu-item .mi-add{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line-strong);background:transparent;color:var(--ink);font-size:22px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;align-self:center}
+  .menu-item .mi-add:hover{background:var(--bg-soft)}
+  .menu-item .mi-add[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--on-green)}
+  .signature{margin-top:36px;background:var(--green);color:var(--on-green);border-radius:var(--radius);padding:30px 34px;display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:space-between}
+  .signature .sig-k{font-size:12.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--brass-soft)}
+  .signature .sig-name{font-weight:900;font-size:clamp(24px,3vw,34px);text-transform:uppercase;line-height:1.08;margin-top:6px}
+  .signature .sig-desc{color:var(--on-green-muted);max-width:30em;margin-top:6px;font-size:16px}
+  .signature .sig-side{text-align:right}
+  .signature .sig-price{font-weight:900;font-size:38px;line-height:1}
+  .signature .sig-dur{color:var(--on-green-muted);font-size:14px;margin:4px 0 12px}
+
+  /* ---------- builder ---------- */
+  .builder-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:start}
+  .step{margin-bottom:36px}
+  .step:last-child{margin-bottom:0}
+  .step-label{display:flex;align-items:center;gap:12px;font-weight:800;font-size:15px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+  .step-label .step-n{width:30px;height:30px;border-radius:50%;background:var(--green);color:var(--on-green);display:flex;align-items:center;justify-content:center;font-size:15px;letter-spacing:0;flex:none}
+  .pick-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .pick-btn{border:1.5px solid var(--line);background:var(--panel);border-radius:14px;padding:10px;cursor:pointer;font-family:inherit;text-align:left;display:flex;flex-direction:column;gap:9px;min-height:44px;color:var(--ink)}
+  .pick-btn .p-photo{border-radius:9px;overflow:hidden;aspect-ratio:1/.82;background:var(--bg-soft)}
+  .pick-btn .p-photo img{width:100%;height:100%;object-fit:cover}
+  .pick-btn .p-name{font-weight:800;font-size:16.5px;line-height:1.15;padding:0 2px}
+  .pick-btn .p-role{font-size:12.5px;color:var(--muted);padding:0 2px 2px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+  .pick-btn[aria-pressed="true"]{border-color:var(--green);box-shadow:0 0 0 1.5px var(--green);background:var(--panel)}
+  .pick-btn[aria-pressed="true"] .p-name{color:var(--green-ink)}
+  .svc-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .svc-btn{border:1.5px solid var(--line);background:var(--panel);border-radius:14px;padding:16px 18px;cursor:pointer;font-family:inherit;text-align:left;display:flex;flex-direction:column;gap:3px;min-height:44px;color:var(--ink);width:100%}
+  .svc-btn .s-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .svc-btn .s-name{font-weight:800;font-size:17px;line-height:1.25}
+  .svc-btn .s-price{font-weight:900;color:var(--green-ink);font-size:17px;white-space:nowrap}
+  .svc-btn .s-dur{font-size:13.5px;color:var(--muted)}
+  .svc-btn .s-state{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);min-height:15px;margin-top:5px}
+  .svc-btn[aria-pressed="true"]{border-color:var(--green);box-shadow:0 0 0 1.5px var(--green)}
+  .qty-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .qty-box{display:flex;align-items:center;border:1.5px solid var(--line-strong);border-radius:999px;overflow:hidden;background:var(--panel)}
+  .qty-box button{width:54px;height:54px;border:none;background:transparent;color:var(--ink);font-size:25px;cursor:pointer;font-family:inherit}
+  .qty-box span{width:44px;text-align:center;font-weight:900;font-size:22px}
+  .qty-hint{color:var(--muted);font-size:14.5px}
+
+  .receipt{position:sticky;top:118px;background:var(--receipt);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);padding:28px 28px 24px;color:var(--ink)}
+  .receipt::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;background:linear-gradient(-45deg,transparent 8px,var(--receipt) 0) 0 0/16px 16px repeat-x,linear-gradient(45deg,transparent 8px,var(--receipt) 0) 8px 0/16px 16px repeat-x}
+  .receipt-wrap{position:relative}
+  .receipt .r-k{font-size:12px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--brass);text-align:center}
+  .receipt h3{margin:8px 0 2px;text-align:center;font-weight:900;font-size:29px;text-transform:uppercase;line-height:1.05}
+  .receipt .r-sub{text-align:center;color:var(--muted);font-size:14px}
+  .r-rule{border-top:2px dashed var(--line);margin:18px 0}
+  .r-row{display:flex;justify-content:space-between;gap:14px;font-size:15.5px;padding:5px 0}
+  .r-row span{color:var(--muted)}
+  .r-row strong{text-align:right}
+  .r-services{list-style:none;margin:0;padding:0}
+  .r-services li{display:flex;justify-content:space-between;gap:14px;font-size:15.5px;padding:5px 0}
+  .r-services .none{color:var(--muted)}
+  .r-total{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+  .r-total .t-l{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:14px}
+  .r-total .t-a{font-weight:900;font-size:34px;color:var(--green-ink)}
+  .receipt .btn{width:100%;margin-top:18px}
+  .r-note{font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0;line-height:1.5}
+
+  /* ---------- barbers ---------- */
+  .barber-rows{border-top:2px solid var(--line-strong)}
+  .barber-row{display:grid;grid-template-columns:92px 1fr auto;gap:24px;align-items:center;padding:24px 6px;border-bottom:1px solid var(--line)}
+  .barber-row .b-photo{width:92px;height:108px;border-radius:12px;overflow:hidden;background:var(--bg-soft)}
+  .barber-row .b-photo img{width:100%;height:100%;object-fit:cover}
+  .barber-row .b-photo.empty{border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:900;font-size:26px;background:transparent}
+  .barber-row .b-num{font-size:13px;font-weight:800;letter-spacing:.24em;color:var(--brass);text-transform:uppercase}
+  .barber-row .b-name{font-weight:900;font-size:clamp(26px,3.2vw,38px);line-height:1.05;text-transform:uppercase;margin-top:3px}
+  .barber-row .b-desc{color:var(--ink-soft);margin-top:5px;max-width:38em;font-size:16px}
+  .barber-row .b-actions{display:flex;flex-direction:column;gap:9px;align-items:stretch}
+  .barber-row .btn{min-height:48px;padding:0 20px;font-size:15px;white-space:nowrap}
+  .barber-row .b-build{font-size:14px;font-weight:700;color:var(--green-ink);background:none;border:none;cursor:pointer;font-family:inherit;min-height:44px;padding:6px 4px;text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- reviews ---------- */
+  .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .review{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:14px}
+  .review .stars{color:var(--brass);letter-spacing:.3em;font-size:16px}
+  .review blockquote{margin:0;font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:24px;line-height:1.35;font-weight:500}
+  .review .r-who{margin-top:auto;font-weight:800;font-size:15px}
+  .review .r-who span{display:block;font-weight:600;color:var(--muted);font-size:13.5px;margin-top:2px;letter-spacing:.05em}
+
+  /* ---------- visit ---------- */
+  .visit{background:var(--green-deep);color:var(--on-green)}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .visit .logo-card{margin:0;box-shadow:none;border:1px solid #2A2A2A}
+  .visit h2{margin:0;font-weight:900;font-size:clamp(32px,4vw,50px);text-transform:uppercase;line-height:1.02}
+  .visit .v-addr{font-size:clamp(21px,2.4vw,27px);font-weight:700;line-height:1.35;margin-top:16px}
+  .visit .v-lines{color:var(--on-green-muted);margin-top:14px;font-size:16.5px;line-height:1.7}
+  .visit .v-lines a{color:var(--on-green);font-weight:700}
+  .visit .v-block{border-top:1px solid rgba(244,241,228,.22);padding-top:20px;margin-top:24px}
+  .visit .v-k{font-size:12.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--brass-soft)}
+  .visit .btn{margin-top:8px}
+  .visit a.tel{color:var(--on-green);text-decoration:none;font-weight:900;font-size:clamp(24px,3vw,32px);display:inline-flex;align-items:center;min-height:52px}
+  footer.site{border-top:1px solid rgba(244,241,228,.22);margin-top:56px;padding:22px 0 6px;display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between;font-size:13.5px;color:var(--on-green-muted)}
+  footer.site a{color:var(--on-green-muted);display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+
+  /* ---------- mobile book bar ---------- */
+  .bookbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:70;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bookbar .btn{width:100%;min-height:54px}
+
+  @media (max-width:1020px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .hero-photo-card{left:auto;right:-8px;bottom:150px}
+    .builder-grid{grid-template-columns:1fr;gap:36px}
+    .receipt{position:static}
+    .pick-row{grid-template-columns:repeat(2,1fr)}
+    .visit-grid{grid-template-columns:1fr;gap:36px}
+  }
+  @media (max-width:820px){
+    nav.main{display:none}
+    .menu-btn{display:flex}
+    .hdr-book{display:none}
+    .menu-grid{grid-template-columns:1fr}
+    .reviews-grid{grid-template-columns:1fr}
+    .sec{padding:60px 0}
+    .hero{padding:38px 0 48px}
+    .bookbar{display:block}
+    body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 18px}
+    .hdr-in{padding:8px 16px}
+    .topstrip-in{padding:0 18px;justify-content:center;text-align:center}
+    .topstrip .ts-hide{display:none}
+    .svc-pick{grid-template-columns:1fr}
+    .barber-row{grid-template-columns:70px 1fr;gap:16px}
+    .barber-row .b-photo{width:70px;height:84px}
+    .barber-row .b-actions{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}
+    .barber-row .b-actions .btn{flex:1}
+    .signature{padding:24px 22px}
+    .signature .sig-side{text-align:left}
+    .hstat + .hstat{border-left:none;padding-left:0}
+    .hero-photo-card{width:40%;bottom:170px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="topstrip">
+  <div class="topstrip-in">
+    <div class="ts-group">
+      <span>6 Atlas Street · Rochester, NY 14604</span>
+      <a class="ts-hide" href="tel:+15852865162">(585) 286-5162</a>
+    </div>
+    <div class="ts-group">
+      <span><span class="stars" aria-hidden="true">★★★★★</span>&nbsp; 5.0 on Booksy</span>
+      <a href="https://purposegroomingloungebr.booksy.com/k/" target="_blank" rel="noopener">Book on Booksy →</a>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="hdr-in">
+    <a class="wordmark" href="#top" aria-label="PURPO$3 Grooming Lounge — home">
+      <span class="wm-name">PURPO<em>$</em>3</span>
+      <span class="wm-sub">Grooming Lounge · Rochester</span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#book">Build Your Cut</a>
+      <a href="#barbers">Barbers</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="btn btn-green hdr-book" href="https://purposegroomingloungebr.booksy.com/k/" target="_blank" rel="noopener">Book a Chair</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile" id="mobileNav" aria-label="Mobile">
+    <a href="#services">Services</a>
+    <a href="#book">Build Your Cut</a>
+    <a href="#barbers">Barbers</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#visit">Visit</a>
+    <a href="https://purposegroomingloungebr.booksy.com/k/" target="_blank" rel="noopener">Book on Booksy →</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-eyebrow">Downtown Rochester · Est. at 6 Atlas</div>
+        <h1>Be everything <span class="accent">they ain't.</span></h1>
+        <p class="lede">And do everything they can't. PURPO$3 is downtown Rochester's grooming lounge — <span class="serif-i">fades, tapers, beards and the full treatment,</span> done with quality, consistency and precision. Walk in sharp. Leave with purpose.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-green" style="min-height:56px;padding:0 32px" href="https://purposegroomingloungebr.booksy.com/k/" target="_blank" rel="noopener">Book a Chair on Booksy</a>
+          <a class="btn btn-outline" style="min-height:56px;padding:0 32px" href="#book">Build Your Cut</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><div class="n">5.0 ★</div><div class="l">Booksy rating</div></div>
+          <div class="hstat"><div class="n">6 Atlas St</div><div class="l">Downtown Rochester</div></div>
+          <div class="hstat"><div class="n">$5–$100</div><div class="l">Full service menu</div></div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="hero-photo-main"><img src="assets/rod.jpg" alt="BR, barber at PURPO$3 Grooming Lounge, holding his clippers in the shop" /></div>
+        <div class="hero-photo-card"><img src="assets/jamil.jpg" alt="Jamil Gaines, owner of PURPO$3 Grooming Lounge" /></div>
+        <div class="logo-card">
+          <img src="assets/logo.png" alt="PURPO$3 Grooming Lounge — Rochester skyline between two barber poles" />
+          <div class="lc-line"><span>Quality</span><span>·</span><span>Consistency</span><span>·</span><span>Precision</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND STRIP -->
+  <div class="brandstrip">
+    <div class="wrap brandstrip-in">
+      <span class="bs-item">Fades <span>·</span> Tapers <span>·</span> Beards <span>·</span> Hot Towel</span>
+      <span class="serif-i">“The shop where quality meets consistency.”</span>
+    </div>
+  </div>
+
+  <!-- SERVICES / PRICE LIST -->
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">The menu</div>
+          <h2 class="sec-title">Services &amp; <span class="accent">Prices</span></h2>
+        </div>
+        <div class="sec-note"><p>The shop's Booksy menu, as listed. Tap the <strong>+</strong> on any service to start building your cut below — your total adds up as you go.</p></div>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+      <div class="signature">
+        <div>
+          <div class="sig-k">The signature</div>
+          <div class="sig-name">The Ultimate Grooming Experience</div>
+          <p class="sig-desc" style="margin-bottom:0">The full treatment in one sitting — the shop's complete service, start to finish.</p>
+        </div>
+        <div class="sig-side">
+          <div class="sig-price">$75</div>
+          <div class="sig-dur">1 hour in the chair</div>
+          <button type="button" class="btn btn-brass" id="sigAdd">Add to My Cut</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILD YOUR CUT -->
+  <section class="sec sec-soft" id="book">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Book online · Lock in on Booksy</div>
+          <h2 class="sec-title">Build your <span class="accent">Cut</span></h2>
+        </div>
+        <div class="sec-note"><p>Pick your barber, stack your services, and see the visit priced out — then lock in your time on the shop's Booksy page.</p></div>
+      </div>
+      <div class="builder-grid">
+        <div>
+          <div class="step">
+            <div class="step-label"><span class="step-n">1</span> Choose your barber</div>
+            <div class="pick-row" id="barberPick" role="group" aria-label="Choose your barber"></div>
+          </div>
+          <div class="step">
+            <div class="step-label"><span class="step-n">2</span> Choose your services</div>
+            <div class="svc-pick" id="svcGrid" role="group" aria-label="Choose your services"></div>
+          </div>
+          <div class="step">
+            <div class="step-label"><span class="step-n">3</span> How many in your party?</div>
+            <div class="qty-row">
+              <div class="qty-box">
+                <button type="button" id="qtyMinus" aria-label="Fewer people">−</button>
+                <span id="qtyVal">1</span>
+                <button type="button" id="qtyPlus" aria-label="More people">+</button>
+              </div>
+              <span class="qty-hint">Bringing the crew? The total updates per person.</span>
+            </div>
+          </div>
+        </div>
+        <div class="receipt-wrap">
+          <aside class="receipt" aria-live="polite">
+            <div class="r-k">Your visit</div>
+            <h3 id="sumBarberTitle">With BR</h3>
+            <div class="r-sub">PURPO$3 Grooming Lounge · 6 Atlas St</div>
+            <div class="r-rule"></div>
+            <div class="r-row"><span>Barber</span><strong id="sumBarber">BR</strong></div>
+            <ul class="r-services" id="sumServices"></ul>
+            <div class="r-row"><span>People</span><strong id="sumQty">1</strong></div>
+            <div class="r-row"><span>Time in the chair</span><strong id="sumDur">—</strong></div>
+            <div class="r-rule"></div>
+            <div class="r-total"><span class="t-l">Estimated total</span><span class="t-a" id="sumTotal">$0</span></div>
+            <a class="btn btn-green" id="sumBookBtn" href="https://purposegroomingloungebr.booksy.com/k/" target="_blank" rel="noopener">Book with BR on Booksy</a>
+            <p class="r-note">Prices marked + start at the listed price — final price confirmed on Booksy. Booking and live availability run through Booksy.</p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BARBERS -->
+  <section class="sec" id="barbers">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">The chairs at 6 Atlas</div>
+          <h2 class="sec-title">Meet the <span class="accent">Barbers</span></h2>
+        </div>
+        <div class="sec-note"><p>Every barber runs his own chair and his own book. Pick your barber here, or build your cut with him above.</p></div>
+      </div>
+      <div class="barber-rows" id="barberRows"></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="sec sec-soft" id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Word on the street</div>
+          <h2 class="sec-title">Rated <span class="accent">5.0</span> on Booksy</h2>
+        </div>
+        <div class="sec-note"><p>Five-star reviews from the chair, posted on Booksy.</p></div>
+      </div>
+      <div class="reviews-grid">
+        <article class="review">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Best cut I've ever had.”</blockquote>
+          <div class="r-who">Marcus<span>Five-star Booksy review</span></div>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“Clean lineup, nothing pushed back.”</blockquote>
+          <div class="r-who">Sabur<span>Five-star Booksy review</span></div>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote class="serif-i" style="font-family:'Archivo',sans-serif;font-style:normal;font-size:19px;line-height:1.5">LaShunda's five-star Booksy review praises the shop's work with children — a chair the whole family can trust.</blockquote>
+          <div class="r-who">LaShunda<span>Five-star Booksy review</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="sec visit" id="visit" style="padding-bottom:34px">
+    <div class="wrap">
+      <div class="visit-grid">
+        <div>
+          <div class="logo-card">
+            <img src="assets/logo.png" alt="PURPO$3 Grooming Lounge logo" />
+            <div class="lc-line"><span>Quality</span><span>·</span><span>Consistency</span><span>·</span><span>Precision</span></div>
+          </div>
+          <p class="serif-i" style="font-size:23px;color:var(--on-green);margin:22px 0 0">Walk in sharp. Leave with purpose.</p>
+        </div>
+        <div>
+          <h2>Visit the lounge</h2>
+          <div class="v-addr">6 Atlas Street<br />Rochester, NY 14604</div>
+          <p class="v-lines">Downtown Rochester. Rated ★ 5.0 on Booksy.<br />
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=6+Atlas+Street+Rochester+NY+14604" target="_blank" rel="noopener">Get directions →</a>
+          </p>
+          <div class="v-block">
+            <div class="v-k">Call the shop</div>
+            <a class="tel" href="tel:+15852865162">(585) 286-5162</a>
+            <p class="v-lines" style="margin-top:4px">BR's chair runs seven days a week, 7 AM – 8 PM. All appointments are booked through Booksy — pick your barber, your service, and your time.</p>
+          </div>
+          <div class="v-block">
+            <div class="v-k">Book a chair</div>
+            <a class="btn btn-brass" style="min-height:56px;padding:0 30px" href="https://purposegroomingloungebr.booksy.com/k/" target="_blank" rel="noopener">Book on Booksy</a>
+          </div>
+        </div>
+      </div>
+      <footer class="site">
+        <span>© PURPO$3 Grooming Lounge · 6 Atlas Street, Rochester, NY 14604</span>
+        <span><a href="#services">Services</a> &nbsp;·&nbsp; <a href="#barbers">Barbers</a> &nbsp;·&nbsp; <a href="https://purposegroomingloungebr.booksy.com/k/" target="_blank" rel="noopener">Booksy</a></span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<div class="bookbar">
+  <a class="btn btn-green" href="https://purposegroomingloungebr.booksy.com/k/" target="_blank" rel="noopener">Book a Chair on Booksy</a>
+</div>
+
+<script>
+(function(){
+  var BOOKSY = "https://purposegroomingloungebr.booksy.com/k/";
+
+  /* Mobile menu */
+  var menuBtn = document.getElementById('menuBtn');
+  var mobileNav = document.getElementById('mobileNav');
+  menuBtn.addEventListener('click', function(){
+    var open = mobileNav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  mobileNav.addEventListener('click', function(e){
+    if (e.target.tagName === 'A'){ mobileNav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }
+  });
+
+  /* Verified data — the shop's Booksy menu and team, carried over from the current site */
+  var BARBERS = [
+    { name:'Jamil Gaines', short:'Jamil', role:'Owner', img:'assets/jamil.jpg', pos:'center 25%',
+      desc:'Owner of PURPO$3 Grooming Lounge — the chair that built the shop.' },
+    { name:'BR', short:'BR', role:'Barber', img:'assets/rod.jpg', pos:'center 28%',
+      desc:'Book with BR on the PURPO$3 Grooming Lounge BR Booksy listing. In the chair seven days a week, 7 AM – 8 PM.' },
+    { name:'Los', short:'Los', role:'Barber', img:'assets/los.jpg', pos:'center 18%',
+      desc:'On the team at PURPO$3 Grooming Lounge, downtown Rochester.' },
+    { name:'Ty', short:'Ty', role:'Barber', img:'assets/ty.jpg', pos:'center 20%',
+      desc:'On the team at PURPO$3 Grooming Lounge, downtown Rochester.' }
+  ];
+  /* price = Booksy starting price; plus = listed with a + ; mins = duration (null = not listed) */
+  var SERVICES = [
+    { name:'Male Haircut', price:50, plus:true, durLabel:'40 min', mins:40 },
+    { name:'Memorial Haircut', price:100, plus:false, durLabel:'40 min', mins:40 },
+    { name:'The Ultimate Grooming Experience', price:75, plus:false, durLabel:'1 hr', mins:60 },
+    { name:'Taper Fade (no hair cut off the top)', price:30, plus:false, durLabel:'30 min', mins:30 },
+    { name:'Beard Sculpting / Edge-up', price:10, plus:true, durLabel:'', mins:null },
+    { name:'Designs', price:5, plus:true, durLabel:'10 min', mins:10 },
+    { name:'Bald Head with Electric Razor', price:20, plus:false, durLabel:'30 min', mins:30 },
+    { name:'1 on 1 Barbering Services', price:75, plus:false, durLabel:'1 hr', mins:60 }
+  ];
+  var SIG_INDEX = 2; /* The Ultimate Grooming Experience */
+
+  var state = { barber:1, selected:{}, qty:1 };
+  state.selected[0] = true; /* Male Haircut preselected */
+
+  function money(n){ return '$' + n.toLocaleString('en-US'); }
+  function priceLabel(s){ return money(s.price) + (s.plus ? '+' : ''); }
+  function fmtDur(mins){
+    if (!mins) return '—';
+    if (mins < 60) return mins + ' min';
+    var h = Math.floor(mins/60), m = mins % 60;
+    return m ? (h + ' hr ' + m + ' min') : (h + (h === 1 ? ' hr' : ' hrs'));
+  }
+  function toggleService(i){
+    if (state.selected[i]) { delete state.selected[i]; } else { state.selected[i] = true; }
+    render();
+  }
+
+  /* Price list */
+  var menuGrid = document.getElementById('menuGrid');
+  function renderMenu(){
+    menuGrid.innerHTML = '';
+    SERVICES.forEach(function(s, i){
+      if (i === SIG_INDEX) return; /* featured in the signature banner */
+      var on = !!state.selected[i];
+      var row = document.createElement('div');
+      row.className = 'menu-item';
+      row.innerHTML =
+        '<div class="mi-main"><div class="mi-name">' + s.name + '</div>' +
+        '<div class="mi-dur">' + (s.durLabel ? s.durLabel + ' in the chair' : 'Time confirmed on Booksy') + '</div></div>' +
+        '<div class="mi-dots" aria-hidden="true"></div>' +
+        '<div class="mi-price">' + priceLabel(s) + '</div>';
+      var add = document.createElement('button');
+      add.type = 'button';
+      add.className = 'mi-add';
+      add.setAttribute('aria-pressed', on ? 'true' : 'false');
+      add.setAttribute('aria-label', (on ? 'Remove ' : 'Add ') + s.name + (on ? ' from' : ' to') + ' your cut');
+      add.textContent = on ? '✓' : '+';
+      add.addEventListener('click', function(){ toggleService(i); });
+      row.appendChild(add);
+      menuGrid.appendChild(row);
+    });
+    var sigBtn = document.getElementById('sigAdd');
+    var sigOn = !!state.selected[SIG_INDEX];
+    sigBtn.textContent = sigOn ? '✓ Added to My Cut' : 'Add to My Cut';
+  }
+  document.getElementById('sigAdd').addEventListener('click', function(){
+    toggleService(SIG_INDEX);
+    document.getElementById('book').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  /* Builder */
+  var barberPick = document.getElementById('barberPick');
+  var svcGrid = document.getElementById('svcGrid');
+  var sumBarber = document.getElementById('sumBarber');
+  var sumBarberTitle = document.getElementById('sumBarberTitle');
+  var sumServices = document.getElementById('sumServices');
+  var sumQty = document.getElementById('sumQty');
+  var sumDur = document.getElementById('sumDur');
+  var sumTotal = document.getElementById('sumTotal');
+  var sumBookBtn = document.getElementById('sumBookBtn');
+  var qtyVal = document.getElementById('qtyVal');
+
+  function renderBarbers(){
+    barberPick.innerHTML = '';
+    BARBERS.forEach(function(b, i){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pick-btn';
+      btn.setAttribute('aria-pressed', state.barber === i ? 'true' : 'false');
+      btn.innerHTML = '<span class="p-photo"><img src="' + b.img + '" alt="" style="object-position:' + b.pos + '" /></span>' +
+        '<span class="p-name">' + b.name + '</span><span class="p-role">' + b.role + '</span>';
+      btn.addEventListener('click', function(){ state.barber = i; render(); });
+      barberPick.appendChild(btn);
+    });
+  }
+
+  function renderServices(){
+    svcGrid.innerHTML = '';
+    SERVICES.forEach(function(s, i){
+      var on = !!state.selected[i];
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'svc-btn';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.innerHTML = '<span class="s-top"><span class="s-name">' + s.name + '</span><span class="s-price">' + priceLabel(s) + '</span></span>' +
+        '<span class="s-dur">' + (s.durLabel ? s.durLabel + ' in the chair' : 'Time confirmed on Booksy') + '</span>' +
+        '<span class="s-state">' + (on ? '✓ Added' : 'Tap to add') + '</span>';
+      btn.addEventListener('click', function(){ toggleService(i); });
+      svcGrid.appendChild(btn);
+    });
+  }
+
+  function renderSummary(){
+    var b = BARBERS[state.barber];
+    sumBarber.textContent = b.name;
+    sumBarberTitle.textContent = 'With ' + b.short;
+    sumBookBtn.textContent = 'Book with ' + b.short + ' on Booksy';
+    sumBookBtn.href = BOOKSY;
+    sumQty.textContent = String(state.qty);
+    qtyVal.textContent = String(state.qty);
+    var picked = SERVICES.filter(function(s, i){ return state.selected[i]; });
+    sumServices.innerHTML = '';
+    if (!picked.length){
+      var li = document.createElement('li');
+      li.innerHTML = '<span class="none">No services yet — tap a service to add it.</span>';
+      sumServices.appendChild(li);
+    } else {
+      picked.forEach(function(s){
+        var li = document.createElement('li');
+        li.innerHTML = '<span>' + s.name + '</span><strong>' + priceLabel(s) + '</strong>';
+        sumServices.appendChild(li);
+      });
+    }
+    var perPerson = picked.reduce(function(t, s){ return t + s.price; }, 0);
+    var total = perPerson * state.qty;
+    var anyPlus = picked.some(function(s){ return s.plus; });
+    sumTotal.textContent = picked.length ? ((anyPlus ? 'from ' : '') + money(total)) : '$0';
+    var mins = picked.reduce(function(t, s){ return t + (s.mins || 0); }, 0) * state.qty;
+    var hasUnknown = picked.some(function(s){ return s.mins === null; });
+    sumDur.textContent = picked.length ? (fmtDur(mins) + (hasUnknown ? ' +' : '')) : '—';
+  }
+
+  function render(){ renderMenu(); renderBarbers(); renderServices(); renderSummary(); }
+
+  document.getElementById('qtyMinus').addEventListener('click', function(){
+    state.qty = Math.max(1, state.qty - 1); renderSummary();
+  });
+  document.getElementById('qtyPlus').addEventListener('click', function(){
+    state.qty = Math.min(8, state.qty + 1); renderSummary();
+  });
+
+  /* Barber rows */
+  var rowsBox = document.getElementById('barberRows');
+  BARBERS.forEach(function(b, i){
+    var row = document.createElement('article');
+    row.className = 'barber-row';
+    row.innerHTML =
+      '<div class="b-photo"><img src="' + b.img + '" alt="' + b.name + ', barber at PURPO$3 Grooming Lounge" style="object-position:' + b.pos + '" /></div>' +
+      '<div><div class="b-num">Chair 0' + (i + 1) + ' · ' + b.role + '</div>' +
+      '<div class="b-name">' + b.name + '</div>' +
+      '<p class="b-desc" style="margin-bottom:0">' + b.desc + '</p></div>';
+    var actions = document.createElement('div');
+    actions.className = 'b-actions';
+    var book = document.createElement('a');
+    book.className = 'btn btn-green';
+    book.href = BOOKSY; book.target = '_blank'; book.rel = 'noopener';
+    book.textContent = 'Book with ' + b.short;
+    var build = document.createElement('button');
+    build.type = 'button';
+    build.className = 'b-build';
+    build.textContent = 'Build a cut with ' + b.short + ' ↑';
+    build.addEventListener('click', function(){
+      state.barber = i; render();
+      document.getElementById('book').scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+    actions.appendChild(book);
+    actions.appendChild(build);
+    row.appendChild(actions);
+    rowsBox.appendChild(row);
+  });
+  /* Open chair */
+  var openRow = document.createElement('article');
+  openRow.className = 'barber-row';
+  openRow.innerHTML =
+    '<div class="b-photo empty" aria-hidden="true">?</div>' +
+    '<div><div class="b-num">Chair 05 · Open</div>' +
+    '<div class="b-name">Next barber up</div>' +
+    '<p class="b-desc" style="margin-bottom:0">This chair is open — the next barber to join the team at 6 Atlas takes it.</p></div>' +
+    '<div class="b-actions"><a class="btn btn-outline" href="tel:+15852865162">Call the Shop</a></div>';
+  rowsBox.appendChild(openRow);
+
+  render();
+})();
+</script>
+</body>
+</html>
