@@ -1,0 +1,15 @@
+# Theme copied from the DCA Navigator Editorial dark palette (the admin
+# Developer Portfolio page): bg #0b0e13, panel #12161f, panel-2 #171c28,
+# line #232a38, text #e8ecf3, gold #e3b341.
+[theme]
+base = "dark"
+backgroundColor = "#0b0e13"
+secondaryBackgroundColor = "#171c28"
+textColor = "#e8ecf3"
+primaryColor = "#e3b341"
+font = "sans serif"
+
+[server]
+headless = true
+# Serves the site-viewer copies under static/sites/ at app/static/…
+enableStaticServing = true
