@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Empty inline icon: stops the browser fetching /favicon.ico, which
+         lives outside the space's routes and fails auth. -->
+    <link rel="icon" href="data:," />
+    <title>Barbershop Model V1</title>
+    
+  <link rel="stylesheet" crossorigin href="./assets/index-ecmkwdab.css">
+<script>
+/* Portfolio viewing copy: answers the app's ./actions reads from the
+   shop's own current data (baked in at build time). Writes are refused. */
+(function () {
+  var SITE = {"settings": {"shopName": "Copperline Barber Co.", "tagline": "Sharp cuts. Straight talk. No shortcuts.", "about": "Copperline is a working barbershop built on one rule: the cut has to be right before you leave the chair. Four barbers, each with his own chair, his own prices, and his own book of regulars. Walk-ins when a chair is open \u2014 appointments first.", "address": "214 East Avenue, Rochester, NY 14604", "phone": "(585) 555-0147", "email": "shop@copperlinebarber.co", "hours": {"0": {"open": "10:00", "close": "16:00", "closed": true}, "1": {"open": "10:00", "close": "18:00", "closed": false}, "2": {"open": "09:00", "close": "19:00", "closed": false}, "3": {"open": "09:00", "close": "19:00", "closed": false}, "4": {"open": "09:00", "close": "19:00", "closed": false}, "5": {"open": "09:00", "close": "19:00", "closed": false}, "6": {"open": "08:00", "close": "17:00", "closed": false}}}, "services": [{"id": 1, "name": "Signature Haircut", "description": "Consultation, precision cut, styled finish. The full sit-down \u2014 we talk through what you want before a clipper touches your head.", "durationMin": 45, "basePriceCents": 3500, "addons": [{"name": "Hot towel finish", "priceCents": 800}, {"name": "Beard sculpt", "priceCents": 1500}], "active": true}, {"id": 2, "name": "Skin Fade", "description": "Zero-blend fade, razor-finished edges, styled on top. Bring a photo if you have a specific blend in mind.", "durationMin": 45, "basePriceCents": 3800, "addons": [{"name": "Line-up", "priceCents": 1000}, {"name": "Hot towel finish", "priceCents": 800}], "active": true}, {"id": 3, "name": "Beard Trim & Sculpt", "description": "Shape, line, and condition. Hot towel prep, razor detail on the cheeks and neck.", "durationMin": 30, "basePriceCents": 2500, "addons": [{"name": "Hot towel shave finish", "priceCents": 1200}], "active": true}, {"id": 4, "name": "Hot Towel Shave", "description": "Three hot towels, pre-shave oil, straight razor, cold towel close. The old way, done right.", "durationMin": 40, "basePriceCents": 4000, "addons": [], "active": true}, {"id": 5, "name": "Cut & Beard Combo", "description": "The full service: signature cut plus beard trim and sculpt, hot towels throughout.", "durationMin": 75, "basePriceCents": 5500, "addons": [{"name": "Hot towel finish", "priceCents": 800}], "active": true}, {"id": 6, "name": "Line-Up / Edge-Up", "description": "Crisp edges around the hairline, temples, and neck. In and out.", "durationMin": 20, "basePriceCents": 1800, "addons": [], "active": true}, {"id": 7, "name": "Kids Cut (12 & Under)", "description": "Patient, unhurried cuts for young clients. Parent welcome in the chair-side seat.", "durationMin": 30, "basePriceCents": 2800, "addons": [], "active": true}], "barbers": [{"id": 1, "name": "Marcus Reed", "title": "Master Barber \u00b7 14 years", "bio": "Shop lead. Classic cuts, scissor work, and the hot towel shave. Marcus books out most Saturdays \u2014 grab his chair early.", "photoKey": "rm", "active": true, "prices": {"1": 4000, "2": 3800, "3": 2500, "4": 4500, "5": 6000, "6": 1800, "7": 2800}}, {"id": 2, "name": "Devon Cole", "title": "Senior Barber \u00b7 Fades", "bio": "The fade specialist. Skin fades, tapers, and designs. If the blend matters to you, it matters more to Devon.", "photoKey": "fade", "active": true, "prices": {"1": 3500, "2": 4200, "3": 2500, "4": 4000, "5": 5500, "6": 1800, "7": 2800}}, {"id": 3, "name": "Andre Baptiste", "title": "Barber \u00b7 Beard & Shave", "bio": "Beards and straight-razor work. Andre shapes, sculpts, and keeps a steady hand on the detail work.", "photoKey": "wood", "active": true, "prices": {"1": 3500, "2": 3800, "3": 2800, "4": 4000, "5": 5500, "6": 1800, "7": 2800}}, {"id": 4, "name": "Julius Ford", "title": "Barber \u00b7 All-Round", "bio": "All-round chair: cuts, kids, and first-timers who do not know the words for what they want yet. Jules will figure it out with you.", "photoKey": "cut", "active": true, "prices": {"1": 3500, "2": 3800, "3": 2500, "4": 4000, "5": 5500, "6": 1800, "7": 2500}}]};
+  var DUR = {"1": 45, "2": 45, "3": 30, "4": 40, "5": 75, "6": 20, "7": 30};
+  function toMin(hhmm) { var p = hhmm.split(":"); return (+p[0]) * 60 + (+p[1]); }
+  function toHHMM(t) {
+    var h = String(Math.floor(t / 60)).padStart(2, "0");
+    var m = String(t % 60).padStart(2, "0");
+    return h + ":" + m;
+  }
+  function availability(args) {
+    var day = SITE.settings.hours[String(new Date(args.date + "T12:00:00").getDay())];
+    if (!day || day.closed) return { slots: [], closed: true };
+    var dur = DUR[String(args.serviceId)] || 30;
+    var open = toMin(day.open), close = toMin(day.close), slots = [];
+    for (var t = open; t + dur <= close; t += 30) slots.push(toHHMM(t));
+    return { slots: slots, closed: false };
+  }
+  function reply(obj) {
+    return new Response(JSON.stringify(obj), {
+      status: 200, headers: { "content-type": "application/json" }
+    });
+  }
+  var realFetch = window.fetch.bind(window);
+  window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    if (url.indexOf("actions") !== -1 && init && init.method === "POST") {
+      var body = {};
+      try { body = JSON.parse(init.body || "{}"); } catch (e) {}
+      if (body.action === "getSite") return Promise.resolve(reply({ data: SITE }));
+      if (body.action === "getAvailability")
+        return Promise.resolve(reply({ data: availability(body.args || {}) }));
+      return Promise.resolve(reply({
+        error: "This portfolio viewing copy is read-only; nothing is recorded."
+      }));
+    }
+    return realFetch(input, init);
+  };
+})();
+</script>
+<script type="module" crossorigin src="./assets/index-zzpg2dxx.js"></script></head>
+  <body>
+    <div
+      data-generated-space-root=""
+    ></div>
+  </body>
+</html>
