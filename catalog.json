@@ -4,6 +4,16 @@
   "contact": null,
   "sites": [
     {
+      "name": "PURPO$3 Grooming Lounge",
+      "style": null,
+      "industry": "Barbershop",
+      "description": "Downtown Rochester's grooming lounge — fades, tapers, beards and the full treatment, with booking on Booksy.",
+      "url": null,
+      "image": "pv-purpo3-grooming-lounge.jpg",
+      "status": "specimen",
+      "share_state": "needs_copy"
+    },
+    {
       "name": "El Pilón Criollo",
       "style": "Counter Classic · V1",
       "industry": "Restaurant",
