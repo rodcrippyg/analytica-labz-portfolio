@@ -9,12 +9,13 @@ adding a site = adding one entry there (plus its still in assets/).
 Layout code never changes per site. Regenerate catalog.json from the
 admin seed with tools/build_catalog.py.
 
-The sidebar also carries a site viewer, driven by candidates.json:
-picking a website there renders that whole website in the main area.
-City Boy Ink streams from its live address; the four PURPO$3 candidate
-builds are served as faithful viewing copies from static/sites/ (see
-tools/build_v1_viewer.py for how the V1 copy is made). Candidates are
-viewing-only — none is in the catalog until the owner picks one.
+Below the grid, the page also carries full viewing sections driven
+by candidates.json, all visible by default — no picking, no selecting
+(owner's ruling, Dec 30, 2026): City Boy Ink streams from its live
+address, and the four PURPO$3 candidate builds are served as faithful
+viewing copies from static/sites/ (see tools/build_v1_viewer.py for
+how the V1 copy is made), each in its own labeled section. The
+sidebar is an index only; it gates nothing.
 
 This app is a SHOWROOM only (owner's ruling, Dec 30, 2026): it shows
 what a website looks like, at a glance, exactly as designed. It never
@@ -160,44 +161,6 @@ def render_sidebar(catalog: dict, sites: list) -> None:
                     unsafe_allow_html=True)
 
 
-PORTFOLIO_VIEW = "Portfolio — all sites"
-
-
-def _clear_candidate() -> None:
-    st.session_state["nav_candidate"] = None
-
-
-def render_viewer_nav(viewer: dict) -> str:
-    """Sidebar navigation for the site viewer. Returns the view key:
-    'portfolio', 'live', or a candidate key from candidates.json.
-    Picking a top-level view clears any candidate pick, so every
-    control lands where its label says — no dead controls."""
-    live = viewer.get("live", {})
-    candidates = viewer.get("candidates", [])
-    with st.sidebar:
-        st.divider()
-        st.markdown("### View a website")
-        top = st.radio(
-            "Show",
-            [PORTFOLIO_VIEW, live.get("name", "City Boy Ink")],
-            key="nav_top",
-            on_change=_clear_candidate,
-        )
-        st.markdown("#### PURPO$3 Grooming Lounge — candidates")
-        st.radio(
-            "PURPO$3 candidate",
-            [c["name"] for c in candidates],
-            index=None,
-            key="nav_candidate",
-        )
-    picked = st.session_state.get("nav_candidate")
-    if picked:
-        for c in candidates:
-            if c["name"] == picked:
-                return c["key"]
-    return "live" if top != PORTFOLIO_VIEW else "portfolio"
-
-
 def render_site_view(name: str, src: str, height: int = 1050,
                      note: str | None = None, url: str | None = None) -> None:
     st.markdown(f"## {name}")
@@ -278,29 +241,6 @@ def main() -> None:
     sites = catalog.get("sites", [])
     render_sidebar(catalog, sites)
 
-    viewer = load_candidates()
-    view = render_viewer_nav(viewer) if viewer else "portfolio"
-    if view != "portfolio":
-        st.title(catalog.get("title", ""))
-        if view == "live":
-            live = viewer["live"]
-            render_site_view(
-                live["name"], live["embed"], url=live.get("url"),
-                note="Live site — streamed from its public address.")
-        else:
-            entry = next(c for c in viewer["candidates"]
-                         if c["key"] == view)
-            if entry.get("unavailable"):
-                render_unavailable_view(entry)
-            else:
-                render_site_view(
-                    entry["name"], entry["static"],
-                    height=entry.get("height", 1050),
-                    note="PURPO$3 candidate — viewing copy, shown in full. "
-                         "Not added to the portfolio yet; the pick is the "
-                         "owner's.")
-        return
-
     st.title(catalog.get("title", ""))
     subtitle = catalog.get("subtitle")
     if subtitle:
@@ -315,6 +255,35 @@ def main() -> None:
         for col, site in zip(cols, row):
             with col:
                 render_card(site)
+
+    # Everything visible by default (owner's ruling, Dec 30, 2026):
+    # the live site and every candidate build sit on this same page,
+    # in their own sections, below the grid. No selection gates them.
+    viewer = load_candidates()
+    if viewer:
+        live = viewer.get("live")
+        if live:
+            st.divider()
+            render_site_view(
+                live["name"], live["embed"], url=live.get("url"),
+                note="Live site — streamed from its public address.")
+        candidates = viewer.get("candidates", [])
+        if candidates:
+            st.divider()
+            st.markdown("## PURPO$3 Grooming Lounge — the candidate builds")
+            st.markdown(
+                '<p class="pf-muted">Four builds for the shop, each shown '
+                "in full. The pick is the owner's.</p>",
+                unsafe_allow_html=True)
+            for entry in candidates:
+                if entry.get("unavailable"):
+                    render_unavailable_view(entry)
+                else:
+                    render_site_view(
+                        entry["name"], entry["static"],
+                        height=entry.get("height", 1050),
+                        note="PURPO$3 candidate — viewing copy, "
+                             "shown in full.")
 
     contact = catalog.get("contact")
     if contact:  # footer exists only when the owner has filled it in
